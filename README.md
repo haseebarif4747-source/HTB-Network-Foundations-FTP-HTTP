@@ -1,69 +1,80 @@
-# HTB Network Enumeration: FTP & HTTP
+# HTB Academy — Network Foundations: FTP & HTTP
 
-## Project Overview
+Hands-on learning notes from an authorized **Hack The Box Academy** environment. This repository records a practical workflow for discovering network services and understanding basic FTP and HTTP behavior.
 
-This repository documents my hands-on practical work from HTB Academy, focusing on network enumeration and the investigation of FTP and HTTP services.
+## Learning Objectives
 
-The objective was to identify exposed services, understand FTP anonymous access, retrieve an IT information note, and analyze HTTP request filtering through User-Agent header manipulation.
+- Discover open ports and identify running services.
+- Understand FTP service enumeration and anonymous authentication.
+- Retrieve a file through an FTP client.
+- Inspect HTTP requests and response behavior.
+- Understand how a server may use the `User-Agent` request header.
 
-## Objectives
+## Lab Environment and Tools
 
-- Identify open ports and running services using Nmap.
-- Understand FTP service enumeration.
-- Investigate anonymous FTP access.
-- Retrieve and analyze a text file from an FTP server.
-- Understand HTTP request headers.
-- Examine User-Agent-based request filtering.
+| Tool / Platform | Purpose |
+|---|---|
+| Nmap | Host and service enumeration |
+| FTP client | Connect to and inspect the FTP service |
+| cURL | Send and inspect HTTP requests |
+| Linux / Pwnbox | Lab workstation |
+| Hack The Box Academy | Authorized practice environment |
 
-## Tools Used
+## Methodology
 
-- Nmap
-- FTP Client
-- cURL
-- Linux / Pwnbox
-- GitHub
+### 1. Service Enumeration
 
-## Practical Methodology
+Use Nmap in the assigned lab environment to identify exposed ports and service information. Record the discovered services before choosing the next test.
 
-### 1. Network Enumeration
+### 2. FTP Investigation
 
-Performed a targeted Nmap scan to identify available services and their versions.
-
-### 2. FTP Enumeration
-
-Investigated the FTP service and analyzed anonymous authentication.
+Inspect the FTP service and determine whether anonymous authentication is permitted in the lab. Review accessible directories and files.
 
 ### 3. File Retrieval
 
-Used FTP file retrieval functionality to obtain the IT information note.
+Use the FTP client's download functionality to retrieve the permitted lab file. Keep notes on the commands used and the resulting file.
 
-### 4. HTTP Request Analysis
+### 4. HTTP Request Inspection
 
-Analyzed HTTP request filtering and examined the role of the User-Agent header.
+Inspect the HTTP request and response. Pay particular attention to request headers and the role of the `User-Agent` value.
 
-### 5. Response Inspection
+### 5. Response Analysis
 
-Sent an HTTP request with the required User-Agent value and inspected the server response.
+Compare the server's behavior when the request contains the expected header value. Record the observation and what it teaches about header-based filtering.
 
-## Screenshots
+## Evidence
 
-Screenshots documenting the practical workflow are available in the `Screenshots/` directory.
+Screenshots from the practical workflow are stored in:
 
-## Key Learnings
+```text
+Screenshots/
+```
 
-- Network service enumeration
-- Port and service identification
-- FTP protocol fundamentals
-- Anonymous FTP access
-- FTP file retrieval
-- HTTP request headers
-- User-Agent manipulation
-- Basic HTTP response analysis
+Each screenshot should be accompanied by a short explanation so that the evidence is understandable without needing to guess what happened.
+
+## Key Takeaways
+
+- Port discovery is only the first step; service identification guides further enumeration.
+- FTP configuration can expose files if access controls are weak.
+- HTTP headers are part of the request and may influence application behavior.
+- A client can inspect and deliberately set request headers for authorized testing.
+- Findings should be documented with evidence, impact, and remediation where applicable.
+
+## Suggested Report Format
+
+For each future lab, record:
+
+1. **Objective** — What are you trying to verify?
+2. **Scope** — Which authorized target is in scope?
+3. **Enumeration** — What did you discover?
+4. **Validation** — How did you confirm the behavior?
+5. **Evidence** — Which screenshot or output supports the finding?
+6. **Impact** — Why does the behavior matter?
+7. **Remediation** — How could the issue be prevented?
 
 ## Disclaimer
 
-This documentation is intended for educational purposes and reflects work performed in an authorized HTB Academy lab environment. All practical testing was conducted within the designated lab environment.
+All practical testing documented here was performed in the designated Hack The Box Academy lab environment. Do not scan, access, or test systems without explicit authorization.
 
-Platform: Hack The Box Academy  
-Focus: Network Foundations | FTP | HTTP
-
+**Platform:** Hack The Box Academy  
+**Focus:** Network Foundations · FTP · HTTP
